@@ -3,7 +3,7 @@ describe('@api Table ', function () {
   const colors = require('ansis');
 
   it.each([true, false])('preserves explicit blank lines with wrapOnWordBoundary=%s', function (wrapOnWordBoundary) {
-    const table = new Table({ colWidths: [6], wordWrap: true, wrapOnWordBoundary });
+    const table = new Table({ colWidths: [6], wordWrap: true, wrapOnWordBoundary, style: { border: [] } });
     table.push(['\nabc\n\ndef\n']);
 
     expect(table.toString().split('\n')).toEqual([
